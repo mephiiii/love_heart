@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Heart ❤️</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: black;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+</style>
+</head>
+<body>
+
+<canvas id="love"></canvas>
+
+<script>
+const canvas = document.getElementById("love");
+const ctx = canvas.getContext("2d");
+
+const words = [
+    "I love you",
+    "Je t'aime",
+    "Te amo",
+    "Ti amo",
+    "Ich liebe dich",
+    "사랑해",
+    "Я тебя люблю",
+    "愛してる",
+    "Ik hou van je",
+    "Seni seviyorum",
+    "Mahal kita",
+    "Te quiero",
+    "Wo ai ni",
+    "أحبك"
+];
+
+function drawHeart() {
+    canvas.width = window.innerWidth * devicePixelRatio;
+    canvas.height = window.innerHeight * devicePixelRatio;
+
+    ctx.scale(devicePixelRatio, devicePixelRatio);
+
+    let w = window.innerWidth;
+    let h = window.innerHeight;
+
+    let size = Math.min(w * 0.95, h * 0.58, 500);
+
+    let cx = w / 2;
+    let cy = h / 2;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(size / 500, size / 500);
+
+    // Perfect heart clipping
+    ctx.beginPath();
+    ctx.moveTo(0, 145);
+    ctx.bezierCurveTo(
+        -250, -20,
+        -250, -220,
+        -110, -220
+    );
+    ctx.bezierCurveTo(
+        -35, -220,
+        0, -150,
+        0, -110
+    );
+    ctx.bezierCurveTo(
+        0, -150,
+        35, -220,
+        110, -220
+    );
+    ctx.bezierCurveTo(
+        250, -220,
+        250, -20,
+        0, 145
+    );
+    ctx.closePath();
+    ctx.clip();
+
+    // Glowing text
+    ctx.fillStyle = "#ff3265";
+    ctx.shadowColor = "#ff1744";
+    ctx.shadowBlur = 12;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    let i = 0;
+    for (let y = -210; y <= 140; y += 13) {
+        let line = "";
+        for (let j = 0; j < 12; j++) {
+            line += words[i % words.length] + " ";
+            i++;
+        }
+        ctx.font = "bold 12px Arial";
+        ctx.fillText(line, 0, y);
+    }
+
+    ctx.restore();
+}
+
+drawHeart();
+window.addEventListener("resize", drawHeart);
+</script>
+</body>
+</html>
